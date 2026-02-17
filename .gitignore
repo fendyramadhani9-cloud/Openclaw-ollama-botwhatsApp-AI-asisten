@@ -1,0 +1,20 @@
+# OpenClaw internal files (DO NOT UPLOAD)
+.openclaw/
+**/.openclaw/
+
+# Logs
+*.log
+
+# Secrets / auth
+auth-profiles.json
+openclaw.json
+
+# Ollama cache
+.ollama/
+
+# Node
+node_modules/
+
+# OS junk
+.DS_Store
+Thumbs.db

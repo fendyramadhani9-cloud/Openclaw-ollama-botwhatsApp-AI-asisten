@@ -1,0 +1,28 @@
+{
+  "gateway": {
+    "mode": "local",
+    "port": 18789
+  },
+  "models": {
+    "providers": {
+      "ollama-local": {
+        "baseUrl": "http://127.0.0.1:11434/v1",
+        "api": "openai-completions",
+        "models": [
+          {
+            "id": "qwen2.5-ctx16k",
+            "contextWindow": 16384,
+            "maxTokens": 8192
+          }
+        ]
+      }
+    }
+  },
+  "channels": {
+    "whatsapp": {
+      "dmPolicy": "allowlist",
+      "allowFrom": ["+62xxxxxxxxxxx"],
+      "groupPolicy": "allowlist"
+    }
+  }
+}
