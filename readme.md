@@ -1,185 +1,190 @@
-🦞 OpenClaw WhatsApp AI Bot (Ollama + Qwen2.5) — NeuroAI / Nerobot
+# OpenClaw WhatsApp AI Assistant (Ollama + Qwen2.5)
 
-A personal automation project that turns WhatsApp into an AI assistant, powered by OpenClaw Gateway and Ollama (Qwen2.5 model).
+A personal project that integrates OpenClaw Gateway with Ollama to build a locally hosted AI-powered WhatsApp assistant.
 
-This bot can automatically reply to WhatsApp messages, assist with daily productivity, text processing, coding help, and basic AI workflows — running locally on Windows.
+The assistant can automatically respond to WhatsApp messages, assist with productivity tasks, process text, provide coding assistance, and perform basic AI workflows using a local Large Language Model (LLM).
 
-🚀 Features
+---
 
-✅ WhatsApp AI auto-reply (Personal Account / WhatsApp Business)
-✅ Local LLM integration via Ollama
-✅ Uses Qwen2.5 model (custom context config 16K)
-✅ OpenAI-compatible endpoint support (/v1/chat/completions)
-✅ Custom agent identity (NeuroAI / Nerobot)
-✅ Workspace + session memory system
-✅ Built-in tools scripts (text & audio utilities)
-✅ Modular documentation included (Docs/)
+## Features
 
-🧠 AI Model Setup
+- WhatsApp AI auto-reply
+- Local LLM integration using Ollama
+- Qwen2.5 language model
+- Custom context window (16K tokens)
+- OpenAI-compatible API endpoint
+- Custom AI agent identity
+- Session and workspace memory
+- Modular documentation
+- Utility scripts for text and audio processing
 
-This project uses:
+---
 
-Ollama
+## Technology Stack
 
-Qwen2.5 model
+- OpenClaw Gateway
+- Ollama
+- Qwen2.5
+- Python
+- Node.js
+- WhatsApp Web
+- JSON Configuration
+- WebSocket
 
-Custom Modelfile to increase context window
-
-Example:
-
-FROM qwen2.5:7b
-PARAMETER num_ctx 16384
-
-
-Model created with:
-
-ollama create qwen2.5-ctx16k -f Modelfile
-
-🛠️ Tech Stack
-
-OpenClaw CLI + Gateway
-
-Ollama
-
-Qwen2.5
-
-Windows PowerShell / CMD
-
-WhatsApp Web Automation
-
-JSON Config-based Routing
-
-Local WebSocket Gateway
+---
 
 ## Project Structure
 
-```bash
+```
+.
+├── Docs/
+├── Examples/
+├── Screenshots/
+├── tools/
+├── LICENSE
+├── Modelfile
+├── README.md
+└── setup.md
+```
+
+---
+
+## Runtime Structure
+
+OpenClaw generates the following runtime directories after configuration.
+
+```
 .openclaw/
 ├── agents/
-│   └── main/
-│       ├── agent/
-│       │   ├── auth-profiles.json
-│       │   ├── auth.json
-│       │   └── sessions/
-│       │       ├── sessions.json
-│       │       └── <session-files>.json
-├── canvas/
-│   └── index.html
-├── completions/
-│   ├── openclaw.ps1
-│   ├── openclaw.zsh
-│   ├── openclaw.fish
-│   └── openclaw.bash
 ├── credentials/
-│   └── whatsapp/
-│       └── default/
 ├── cron/
-│   └── runs/
-│       ├── jobs.json
-│       └── jobs.json.bak
 ├── delivery-queue/
-│   └── failed/
 ├── devices/
-│   ├── paired.json
-│   └── pending.json
 ├── identity/
-│   ├── device-auth.json
-│   └── device.json
 ├── logs/
-│   └── config-audit.jsonl
 └── media/
-    └── inbound/
+```
 
-⚙️ Installation & Setup
-1️⃣ Install Ollama
+---
 
-Download Ollama:
+## Installation
+
+### 1. Install Ollama
+
+Download Ollama from:
+
 https://ollama.com
 
-Verify:
+Verify the installation:
 
+```bash
 ollama --version
+```
 
+Download the model:
 
-Pull model:
-
+```bash
 ollama pull qwen2.5:7b
+```
 
-2️⃣ Create Custom Model (Context 16K)
+---
 
-Create file Modelfile:
+### 2. Create a Custom Model
 
+Create a file named `Modelfile`.
+
+```Dockerfile
 FROM qwen2.5:7b
 PARAMETER num_ctx 16384
+```
 
+Build the custom model.
 
-Run:
-
+```bash
 ollama create qwen2.5-ctx16k -f Modelfile
-
-
-Check:
-
-ollama show qwen2.5-ctx16k
-
-3️⃣ Run Ollama Server
-ollama serve
-
-
-Test endpoint:
-
-curl http://127.0.0.1:11434/api/tags
-
-4️⃣ Install OpenClaw
-
-Install using npm:
-
-npm install -g openclaw
-
+```
 
 Verify:
 
+```bash
+ollama show qwen2.5-ctx16k
+```
+
+---
+
+### 3. Start Ollama
+
+```bash
+ollama serve
+```
+
+Test the API:
+
+```bash
+curl http://127.0.0.1:11434/api/tags
+```
+
+---
+
+### 4. Install OpenClaw
+
+```bash
+npm install -g openclaw
+```
+
+Verify:
+
+```bash
 openclaw --version
+```
 
-5️⃣ Configure OpenClaw Model Provider
+---
 
-Set custom provider:
+### 5. Configure the Model Provider
 
-Base URL:
+Base URL
 
+```
 http://127.0.0.1:11434/v1
+```
 
+Model
 
-Endpoint compatibility:
-
-OpenAI-compatible
-
-
-Model ID:
-
+```
 qwen2.5-ctx16k
+```
 
-6️⃣ Run OpenClaw Gateway
+OpenClaw communicates with Ollama through the OpenAI-compatible API.
+
+---
+
+### 6. Start OpenClaw Gateway
+
+```bash
 openclaw config set gateway.mode local
+
 openclaw gateway
+```
 
-7️⃣ Enable WhatsApp Channel
+---
 
-Run WhatsApp plugin:
+### 7. Connect WhatsApp
 
+Check channel status.
+
+```bash
 openclaw channels status
+```
 
+If the account is not connected, OpenClaw will prompt a WhatsApp Web login.
 
-If not linked, OpenClaw will open WhatsApp Web login.
+---
 
-🔑 Auth Profiles (Important)
+## Authentication
 
-Create file:
+Create an `auth-profiles.json` file.
 
-auth-profiles.json
-
-Example:
-
+```json
 {
   "providers": {
     "custom-127-0-0-1-11434": {
@@ -187,69 +192,85 @@ Example:
     }
   }
 }
+```
 
+Although Ollama does not require an API key, OpenClaw expects a placeholder value.
 
-Even though Ollama does not require an API key, OpenClaw expects a placeholder.
+---
 
-📸 Screenshots
+## Utility Scripts
 
-Included in /Screenshots folder:
+The repository includes several helper scripts.
 
-OpenClaw gateway running
+| Script | Description |
+|---------|-------------|
+| edit_formal.py | Convert informal text into formal writing |
+| transcribe_audio.py | Convert audio or voice messages into text |
 
-WhatsApp connected & auto reply working
+---
 
-Model configuration success
+## Screenshots
 
-🧪 Example Usage
+Example screenshots are available in the `Screenshots/` directory.
 
-Send WhatsApp message:
+- OpenClaw Gateway
+- WhatsApp connected
+- Ollama model configuration
+- AI response example
 
+---
+
+## Example
+
+Input
+
+```
 halo bot
+```
 
+Output
 
-Bot response example:
+```
+Yo bro, gue di sini. Mau ngapain?
+```
 
-Yo bro 👋 gue di sini. Mau ngapain?
+---
 
-🧩 Built-in Tools
+## Notes
 
-Located in /tools:
+- Designed for local deployment.
+- Intended for personal automation.
+- Performance depends on available CPU, RAM, and GPU resources.
+- A 16K context window is recommended.
 
-📝 edit_formal.py
+---
 
-Converts text into formal / CV / professional writing.
+## Disclaimer
 
-🎙 transcribe_audio.py
+This repository is a personal integration project built on top of OpenClaw and Ollama.
 
-Converts voice/audio into text transcript.
+It does not claim ownership of OpenClaw, Ollama, or the Qwen models.
 
-📌 Notes
+Only the configuration files, documentation, and utility scripts included in this repository are authored by the repository owner.
 
-This project is designed for local use.
+---
 
-Works best with a laptop/PC running 24/7.
+## License
 
-Model performance depends on RAM and CPU/GPU.
+This project is licensed under the MIT License.
 
-Recommended context: 16K minimum.
+The MIT License applies only to the documentation, configuration files, and scripts contained in this repository.
 
-⚠️ Disclaimer
+OpenClaw, Ollama, and Qwen remain subject to their respective licenses.
 
-This repository is a personal setup project built on top of OpenClaw and Ollama.
+---
 
-It does not claim ownership of OpenClaw or Qwen models.
-This repo only contains configuration files, documentation, and personal scripts used to integrate OpenClaw + WhatsApp + Ollama.
+## Author
 
-👤 Author
+**Fendy Ramadhani**
 
-Fendy Ramadhani
-Student (TJKT) | SysAdmin & AI Automation Enthusiast
-GitHub: fendyramadhani9-cloud
+TJKT Student • Cloud & AI Enthusiast
 
-📜 License
-
-This repository is licensed under the MIT License.
-
-Note: The MIT License in this repository applies only to the configuration/scripts/docs created here.
-OpenClaw and Qwen2.5 remain under their original respective licenses.
+GitHub   : https://github.com/fendyramadhani9-cloud
+Email    : fendyramadhani9@gmail.com
+Linkedln : https://www.linkedin.com/in/fendy-ramadhani9
